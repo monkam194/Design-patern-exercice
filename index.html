@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Exo localStorage</title>
+</head>
+<body>
+  <h1>Adapter localStorage</h1>
+  <input id="name" placeholder="Ton prénom">
+  <button id="save">Enregistrer</button>
+  <button id="clear">Effacer</button>
+  <p id="out"></p>
+
+  <script type="module">
+    import { createStorage } from "./storage.js";
+    const storage = createStorage();
+    const out = document.getElementById("out");
+
+    const render = () => {
+      const user = storage.get("user");
+      out.textContent = user ? `Bonjour ${user.name} !` : "Aucun utilisateur enregistré.";
+    };
+
+    document.getElementById("save").onclick = () => {
+      storage.set("user", { name: document.getElementById("name").value });
+      render();
+    };
+    document.getElementById("clear").onclick = () => {
+      storage.remove("user");
+      render();
+    };
+    render();
+  </script>
+</body>
+</html>
